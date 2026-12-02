@@ -161,11 +161,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenOrderModal }) => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <span className="text-xs uppercase tracking-[0.25em] text-[#d4af37] font-semibold">
-              Meat Menu First · Guest Favorites
+              Meat Menu First · Cinematic Close-Ups
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white mt-1">
               LA Galbi, Bulgogi &amp; Signature Meats
             </h2>
+            <p className="mt-2 text-sm text-[#9aa2b2] max-w-xl leading-relaxed">
+              Premium charcoal presentation with warm gold accents — hover or tap each dish for a refined 3D lift.
+            </p>
           </div>
           <Link
             to="/menu"
@@ -176,7 +179,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenOrderModal }) => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 pb-4">
           {signatureDishes.map((dish) => (
             <FoodCard
               key={dish.id}
@@ -213,7 +216,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenOrderModal }) => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-[#171b26] border border-[#232938] p-8 rounded-lg flex flex-col gap-4">
+            <div className="bg-gradient-to-b from-[#1a1f2b] to-[#12151c] border border-[#d4af37]/18 shadow-[0_20px_40px_rgba(0,0,0,0.35)] p-8 rounded-xl flex flex-col gap-4">
               <div className="w-12 h-12 rounded-lg bg-[#9e2a2b]/20 border border-[#9e2a2b]/40 flex items-center justify-center text-[#ff8080]">
                 <Flame className="w-6 h-6" />
               </div>
@@ -232,7 +235,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenOrderModal }) => {
               </Link>
             </div>
 
-            <div className="bg-[#171b26] border border-[#232938] p-8 rounded-lg flex flex-col gap-4">
+            <div className="bg-gradient-to-b from-[#1a1f2b] to-[#12151c] border border-[#d4af37]/18 shadow-[0_20px_40px_rgba(0,0,0,0.35)] p-8 rounded-xl flex flex-col gap-4">
               <div className="w-12 h-12 rounded-lg bg-[#1e3a5f]/30 border border-[#2d558a]/40 flex items-center justify-center text-[#70b1ff]">
                 <Fish className="w-6 h-6" />
               </div>
@@ -251,7 +254,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenOrderModal }) => {
               </Link>
             </div>
 
-            <div className="bg-[#171b26] border border-[#232938] p-8 rounded-lg flex flex-col gap-4">
+            <div className="bg-gradient-to-b from-[#1a1f2b] to-[#12151c] border border-[#d4af37]/18 shadow-[0_20px_40px_rgba(0,0,0,0.35)] p-8 rounded-xl flex flex-col gap-4">
               <div className="w-12 h-12 rounded-lg bg-[#3d2f16]/40 border border-[#c59b27]/40 flex items-center justify-center text-[#d4af37]">
                 <Award className="w-6 h-6" />
               </div>

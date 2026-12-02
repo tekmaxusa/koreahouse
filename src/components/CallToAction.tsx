@@ -9,15 +9,19 @@ interface CallToActionProps {
 
 export const CallToAction: React.FC<CallToActionProps> = ({ onOpenOrderModal }) => {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#141720] to-[#0f1115] border-t border-[#1e232f] py-20 px-4 sm:px-6 lg:px-8 text-center">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#141720] to-[#0c0e12] border-t border-[#d4af37]/15 py-20 px-4 sm:px-6 lg:px-8 text-center">
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#9e2a2b]/10 blur-[100px] pointer-events-none rounded-full"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-[#d4af37]/10 blur-[110px] pointer-events-none rounded-full"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[70%] h-24 bg-[#9e2a2b]/12 blur-[80px] pointer-events-none"
       />
 
       <div className="relative max-w-3xl mx-auto flex flex-col items-center">
         <span className="text-xs uppercase tracking-[0.25em] text-[#d4af37] font-semibold mb-3">
-          Join Us in Dallas Koreatown
+          An Upscale Korean Dining Experience
         </span>
         <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
           Your Next Favorite Meal Awaits.

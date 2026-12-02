@@ -4,6 +4,13 @@
   :root {
     --font-serif: 'Playfair Display', Georgia, serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --kh-charcoal: #0c0e12;
+    --kh-charcoal-elevated: #141820;
+    --kh-charcoal-card: #12151c;
+    --kh-ivory: #f5f1e8;
+    --kh-gold: #d4af37;
+    --kh-gold-soft: #e8c56c;
+    --kh-gold-glow: rgba(212, 175, 55, 0.28);
   }
 
   html {
@@ -14,8 +21,11 @@
   body {
     overflow-x: clip;
     font-family: var(--font-sans);
-    background-color: #0f1115;
-    color: #f2efe9;
+    background-color: var(--kh-charcoal);
+    background-image:
+      radial-gradient(ellipse 120% 80% at 50% -20%, rgba(212, 175, 55, 0.06), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 50%, rgba(158, 42, 43, 0.04), transparent 50%);
+    color: var(--kh-ivory);
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
   }
@@ -57,13 +67,38 @@
   background: #3c4454;
 }
 
-/* Dramatic 3D pop-out for food imagery */
+/* Premium menu card stage with warm underlighting */
 .food-3d {
-  perspective: 1400px;
+  perspective: 1600px;
   height: 100%;
+  position: relative;
+  isolation: isolate;
+}
+
+.food-3d::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -6px;
+  height: 42%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(212, 175, 55, 0.32) 0%,
+    rgba(212, 175, 55, 0.12) 38%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .food-3d-inner {
+  position: relative;
+  z-index: 1;
   transform-style: preserve-3d;
   transition:
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
@@ -71,44 +106,89 @@
     border-color 0.35s ease;
   will-change: transform;
   height: 100%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 28%),
+    #12151c;
+  border: 1px solid rgba(212, 175, 55, 0.14);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+}
+
+.food-3d-media {
+  position: relative;
+  overflow: hidden;
+  background: #0a0c10;
+}
+
+.food-3d-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 55%, rgba(8, 10, 14, 0.55) 100%),
+    radial-gradient(ellipse at 50% 100%, rgba(212, 175, 55, 0.14), transparent 62%);
+  z-index: 1;
 }
 
 .food-3d-img {
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
+  /* Close-up presentation: crop out table / plate edges */
+  transform: scale(1.14);
+  filter: saturate(1.08) contrast(1.06) brightness(1.02);
+  transform-origin: center 42%;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .food-3d:hover::before {
+    opacity: 0.95;
+    transform: translateY(-10px) scale(1.08);
+  }
+
   .food-3d:hover .food-3d-inner {
-    transform: translateY(-22px) scale(1.045) rotateX(10deg) rotateY(-8deg) translateZ(36px);
-    border-color: #d4af37;
+    transform: translateY(-24px) scale(1.04) rotateX(9deg) rotateY(-7deg) translateZ(40px);
+    border-color: rgba(212, 175, 55, 0.55);
     box-shadow:
-      0 34px 60px rgba(0, 0, 0, 0.55),
-      0 12px 24px rgba(212, 175, 55, 0.18),
-      0 0 0 1px rgba(212, 175, 55, 0.35);
+      0 36px 64px rgba(0, 0, 0, 0.58),
+      0 16px 36px rgba(212, 175, 55, 0.22),
+      0 0 0 1px rgba(212, 175, 55, 0.4),
+      0 0 40px rgba(212, 175, 55, 0.12);
   }
 
   .food-3d:hover .food-3d-img {
-    transform: scale(1.12);
+    transform: scale(1.24);
+    filter: saturate(1.14) contrast(1.08) brightness(1.04);
   }
 }
 
+.food-3d.is-popped::before {
+  opacity: 1;
+  transform: translateY(-8px) scale(1.1);
+}
+
 .food-3d.is-popped .food-3d-inner {
-  transform: translateY(-18px) scale(1.05) rotateX(9deg) rotateY(-7deg) translateZ(40px);
-  border-color: #d4af37;
+  transform: translateY(-20px) scale(1.05) rotateX(9deg) rotateY(-7deg) translateZ(44px);
+  border-color: rgba(212, 175, 55, 0.6);
   box-shadow:
-    0 32px 56px rgba(0, 0, 0, 0.58),
-    0 10px 22px rgba(212, 175, 55, 0.22),
-    0 0 0 1px rgba(212, 175, 55, 0.4);
+    0 34px 60px rgba(0, 0, 0, 0.6),
+    0 14px 30px rgba(212, 175, 55, 0.26),
+    0 0 0 1px rgba(212, 175, 55, 0.45),
+    0 0 48px rgba(212, 175, 55, 0.14);
   z-index: 5;
 }
 
 .food-3d.is-popped .food-3d-img {
-  transform: scale(1.12);
+  transform: scale(1.24);
+  filter: saturate(1.14) contrast(1.08) brightness(1.04);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .food-3d-inner,
-  .food-3d-img {
+  .food-3d-img,
+  .food-3d::before {
     transition: none !important;
   }
 
@@ -119,6 +199,17 @@
 
   .food-3d:hover .food-3d-img,
   .food-3d.is-popped .food-3d-img {
-    transform: none;
+    transform: scale(1.14);
   }
+}
+
+/* Thin champagne hairline divider */
+.kh-gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 175, 55, 0.55),
+    transparent
+  );
 }

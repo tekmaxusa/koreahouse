@@ -1,37 +1,40 @@
-/* Auto-generated from Uber Eats Korea House menu — scripts/build-menu-from-ubereats.mjs */
-import img_soondubu_jjigae_0_jpg from '../assets/menu/ubereats/soondubu-jjigae-0.jpg';
-import img_bibimbap_1_jpg from '../assets/menu/ubereats/bibimbap-1.jpg';
-import img_bulgogi_2_jpg from '../assets/menu/ubereats/bulgogi-2.jpg';
-import img_la_galbi_3_jpg from '../assets/menu/ubereats/la-galbi-3.jpg';
-import img_pork_belly_slices_4_jpg from '../assets/menu/ubereats/pork-belly-slices-4.jpg';
-import img_duk_mandu_guk_5_jpg from '../assets/menu/ubereats/duk-mandu-guk-5.jpg';
-import img_dukbokki_6_jpg from '../assets/menu/ubereats/dukbokki-6.jpg';
-import img_la_galbi_and_bibim_naengmyun_7_jpg from '../assets/menu/ubereats/la-galbi-and-bibim-naengmyun-7.jpg';
-import img_kimch_jaeyook_bokum_8_jpg from '../assets/menu/ubereats/kimch-jaeyook-bokum-8.jpg';
-import img_ojinhgo_bokum_9_jpg from '../assets/menu/ubereats/ojinhgo-bokum-9.jpg';
-import img_saba_gui_10_jpg from '../assets/menu/ubereats/saba-gui-10.jpg';
-import img_japchae_11_jpg from '../assets/menu/ubereats/japchae-11.jpg';
-import img_haemul_pajun_12_jpg from '../assets/menu/ubereats/haemul-pajun-12.jpg';
-import img_mandu_13_jpg from '../assets/menu/ubereats/mandu-13.jpg';
-import img_edamame_14_jpg from '../assets/menu/ubereats/edamame-14.jpg';
-import img_kimchi_jjigae_15_jpg from '../assets/menu/ubereats/kimchi-jjigae-15.jpg';
-import img_galbisal_gukbap_16_jpg from '../assets/menu/ubereats/galbisal-gukbap-16.jpg';
-import img_gae_jang_17_jpg from '../assets/menu/ubereats/gae-jang-17.jpg';
-import img_hwe_deopbap_18_jpg from '../assets/menu/ubereats/hwe-deopbap-18.jpg';
-import img_yuk_hwe_bibimbap_19_jpg from '../assets/menu/ubereats/yuk-hwe-bibimbap-19.jpg';
-import img_jang_o_gui_20_jpg from '../assets/menu/ubereats/jang-o-gui-20.jpg';
-import img_combo_bulgogi_and_dak_gui_21_jpg from '../assets/menu/ubereats/combo-bulgogi-and-dak-gui-21.jpg';
-import img_spicy_baby_back_ribs_22_jpg from '../assets/menu/ubereats/spicy-baby-back-ribs-22.jpg';
-import img_chicken_teriyaki_23_jpg from '../assets/menu/ubereats/chicken-teriyaki-23.jpg';
-import img_dak_gui_24_jpg from '../assets/menu/ubereats/dak-gui-24.jpg';
-import img_california_roll_25_jpg from '../assets/menu/ubereats/california-roll-25.jpg';
-import img_shrimp_tempura_roll_26_jpg from '../assets/menu/ubereats/shrimp-tempura-roll-26.jpg';
-import img_firecracker_roll_27_jpg from '../assets/menu/ubereats/firecracker-roll-27.jpg';
-import img_crispy_california_roll_28_jpg from '../assets/menu/ubereats/crispy-california-roll-28.jpg';
-import img_oakey_dokey_roll_29_jpg from '../assets/menu/ubereats/oakey-dokey-roll-29.jpg';
-import img_salmon_avocado_roll_30_jpg from '../assets/menu/ubereats/salmon-avocado-roll-30.jpg';
-import img_udon_31_jpg from '../assets/menu/ubereats/udon-31.jpg';
-import img_bibim_guksu_32_jpg from '../assets/menu/ubereats/bibim-guksu-32.jpg';
+/* Menu images — enhanced close-up / cinematic grades for luxury presentation */
+import img_soondubu_jjigae_0_jpg from '../assets/menu/enhanced/soondubu-jjigae.jpg';
+import img_bibimbap_1_jpg from '../assets/menu/enhanced/bibimbap.jpg';
+import img_bulgogi_2_jpg from '../assets/menu/enhanced/bulgogi.jpg';
+import img_la_galbi_3_jpg from '../assets/menu/enhanced/la-galbi.jpg';
+import img_pork_belly_slices_4_jpg from '../assets/menu/enhanced/pork-belly.jpg';
+import img_duk_mandu_guk_5_jpg from '../assets/menu/enhanced/duk-mandu-guk.jpg';
+import img_dukbokki_6_jpg from '../assets/menu/enhanced/dukbokki.jpg';
+import img_la_galbi_and_bibim_naengmyun_7_jpg from '../assets/menu/enhanced/la-galbi-bibim-naengmyun.jpg';
+import img_kimch_jaeyook_bokum_8_jpg from '../assets/menu/enhanced/kimch-jaeyook-bokum.jpg';
+import img_ojinhgo_bokum_9_jpg from '../assets/menu/enhanced/ojinhgo-bokum.jpg';
+import img_saba_gui_10_jpg from '../assets/menu/enhanced/saba-gui.jpg';
+import img_japchae_11_jpg from '../assets/menu/enhanced/japchae.jpg';
+import img_haemul_pajun_12_jpg from '../assets/menu/enhanced/haemul-pajun.jpg';
+import img_mandu_13_jpg from '../assets/menu/enhanced/mandu.jpg';
+import img_edamame_14_jpg from '../assets/menu/enhanced/edamame.jpg';
+import img_kimchi_jjigae_15_jpg from '../assets/menu/enhanced/kimchi-jjigae.jpg';
+import img_galbisal_gukbap_16_jpg from '../assets/menu/enhanced/galbisal-gukbap.jpg';
+import img_gae_jang_17_jpg from '../assets/menu/enhanced/gae-jang.jpg';
+import img_hwe_deopbap_18_jpg from '../assets/menu/enhanced/hwe-deopbap.jpg';
+import img_yuk_hwe_bibimbap_19_jpg from '../assets/menu/enhanced/yuk-hwe-bibimbap.jpg';
+import img_jang_o_gui_20_jpg from '../assets/menu/enhanced/jang-o-gui.jpg';
+import img_combo_bulgogi_and_dak_gui_21_jpg from '../assets/menu/enhanced/combo-bulgogi-dak-gui.jpg';
+import img_spicy_baby_back_ribs_22_jpg from '../assets/menu/enhanced/spicy-baby-back-ribs.jpg';
+import img_chicken_teriyaki_23_jpg from '../assets/menu/enhanced/chicken-teriyaki.jpg';
+import img_dak_gui_24_jpg from '../assets/menu/enhanced/dak-gui.jpg';
+import img_california_roll_25_jpg from '../assets/menu/enhanced/california-roll.jpg';
+import img_shrimp_tempura_roll_26_jpg from '../assets/menu/enhanced/shrimp-tempura-roll.jpg';
+import img_firecracker_roll_27_jpg from '../assets/menu/enhanced/firecracker-roll.jpg';
+import img_crispy_california_roll_28_jpg from '../assets/menu/enhanced/crispy-california-roll.jpg';
+import img_oakey_dokey_roll_29_jpg from '../assets/menu/enhanced/oakey-dokey-roll.jpg';
+import img_salmon_avocado_roll_30_jpg from '../assets/menu/enhanced/salmon-avocado-roll.jpg';
+import img_udon_31_jpg from '../assets/menu/enhanced/udon.jpg';
+import img_bibim_guksu_32_jpg from '../assets/menu/enhanced/bibim-guksu.jpg';
+import img_saeng_galbi_jpg from '../assets/menu/enhanced/saeng-galbi.jpg';
+import img_yookhwe_jpg from '../assets/menu/enhanced/yookhwe.jpg';
+import img_hanjeongsik_dinner_b_jpg from '../assets/menu/enhanced/hanjeongsik-dinner-b.jpg';
 
 export interface MenuItem {
   id: string;
@@ -342,7 +345,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Chef's Specialties",
     price: "$42.50",
     description: "Steak tartare. Raw sesame marinated steak tartare seasoned with garlic and soy over sliced Korean pear.",
-    image: undefined,
+    image: img_yookhwe_jpg,
   },
   {
     id: "ue-hwe-deopbap-27",
@@ -397,7 +400,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Traditional Korean Dinner",
     price: "$89.99",
     description: "With Yookhwe, Gaejang, Shrimp Tempura, Japchae, Grilled Fish, Doenjang Chigae, Kimchi and Variety of Side Dish.",
-    image: undefined,
+    image: img_hanjeongsik_dinner_b_jpg,
   },
   {
     id: "ue-combo-bulgogi-and-dak-gui-33",
@@ -475,7 +478,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "BBQ",
     price: "$52.50",
     description: "Prime short rib without marinade.",
-    image: undefined,
+    image: img_saeng_galbi_jpg,
   },
   {
     id: "ue-baby-back-ribs-41",

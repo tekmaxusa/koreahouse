@@ -52,8 +52,13 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onOpenOrderModal }) => {
     el.scrollBy({ left: direction === 'left' ? -amount : amount, behavior: 'smooth' });
   };
 
-  // Filter menu items
+  // Filter menu items — Meat / BBQ first when viewing All
   const filteredItems = useMemo(() => {
+    const categoryRank = (category: string) => {
+      const idx = MENU_CATEGORIES.indexOf(category as (typeof MENU_CATEGORIES)[number]);
+      return idx === -1 ? 999 : idx;
+    };
+
     return MENU_ITEMS.filter((item) => {
       // Category match
       if (activeCategory !== 'All' && item.category !== activeCategory) {
@@ -79,6 +84,15 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onOpenOrderModal }) => {
         }
       }
       return true;
+    }).sort((a, b) => {
+      if (activeCategory !== 'All') return 0;
+      const rankDiff = categoryRank(a.category) - categoryRank(b.category);
+      if (rankDiff !== 0) return rankDiff;
+      // Within BBQ, signatures first
+      if (a.category === 'BBQ' && b.category === 'BBQ') {
+        return Number(Boolean(b.isSignature)) - Number(Boolean(a.isSignature));
+      }
+      return 0;
     });
   }, [activeCategory, searchQuery, spicyOnly, signatureOnly]);
 
@@ -89,15 +103,15 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onOpenOrderModal }) => {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm uppercase tracking-[0.15em] sm:tracking-[0.25em] text-[#d4af37] font-semibold mb-2">
-              <span>Authentic Recipes</span>
+              <span>Premium Korean Dining</span>
               <span aria-hidden="true" className="text-[#3c4456] hidden sm:inline">·</span>
-              <span className="hidden sm:inline">Prepared Fresh Daily</span>
+              <span className="hidden sm:inline">Meat Menu First</span>
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
               Restaurant Menu
             </h1>
             <p className="mt-3 text-base sm:text-lg text-[#9aa2b2] max-w-2xl leading-relaxed">
-              Same categories, item names, prices, and photos as our DoorDash menu. Order online for delivery or call for dine-in and pickup.
+              Close-up presentation of our signature meats, stews, and sushi — refined for an upscale dining experience. Order online or call for dine-in and pickup.
             </p>
           </div>
 
@@ -290,7 +304,7 @@ export const MenuPage: React.FC<MenuPageProps> = ({ onOpenOrderModal }) => {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 pb-4">
             {filteredItems.map((item) => (
               <FoodCard
                 key={item.id}
