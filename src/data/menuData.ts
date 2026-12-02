@@ -71,7 +71,7 @@ export const FEATURED_MEAT_DISH_NAMES = [
   "Bulgogi",
   "Dak Gui",
   "Spicy Baby Back Ribs",
-  "Yangyum Galbi",
+  "Saeng Galbi",
 ] as const;
 
 export const SUSHI_ROLL_CATEGORIES = [
@@ -468,8 +468,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "BBQ",
     price: "$53.75",
     description: "Black angus short rib marinated in special sauce.",
-    isSignature: true,
-    image: img_la_galbi_3_jpg,
+    image: undefined,
   },
   {
     id: "ue-saeng-galbi-40",
@@ -478,6 +477,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "BBQ",
     price: "$52.50",
     description: "Prime short rib without marinade.",
+    isSignature: true,
     image: img_saeng_galbi_jpg,
   },
   {

@@ -23,7 +23,7 @@ interface HomePageProps {
 }
 
 export const HomePage: React.FC<HomePageProps> = ({ onOpenOrderModal }) => {
-  // Meat dishes first (LA Galbi, Bulgogi, Dak Gui, ribs, Yangnyeom), then other signatures
+  // Meat dishes first (LA Galbi, Bulgogi, Dak Gui, ribs, Saeng Galbi), then other signatures
   const featuredMeatDishes = FEATURED_MEAT_DISH_NAMES.map((name) =>
     MENU_ITEMS.find((item) => item.name === name)
   ).filter((item): item is MenuItem => Boolean(item));
